@@ -1,0 +1,12 @@
+# Go
+*.exe
+*.test
+*.out
+
+# Java / Gradle
+*.class
+.gradle/
+build/
+
+# Godot
+.godot/
