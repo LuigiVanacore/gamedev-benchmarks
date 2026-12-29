@@ -58,7 +58,7 @@ func (g *Game) Update() error {
 func (g *Game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.RGBA{0x12, 0x13, 0x17, 0xff})
 
-	vector.DrawFilledRect(
+	vector.FillRect(
 		screen,
 		float32(g.x), float32(g.y),
 		playerSize, playerSize,

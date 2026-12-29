@@ -12,6 +12,14 @@ published in an article was produced by the code in here.
 | `java-gc-probe/` | [GC Tuning for a 60 FPS Java Game Loop](https://luigivanacore.com/java/gc-tuning-60fps-java-game-loop/) | `java -XX:+UseZGC -Xmx512m GcProbe.java 1024` |
 | `godot-benchmarks/` | [Does Static Typing Make GDScript Faster?](https://luigivanacore.com/godot/does-static-typing-make-gdscript-faster/) | `godot --headless --path . --script res://bench.gd` |
 | `godot-benchmarks/fsm/` | [State Machines in Godot 4](https://luigivanacore.com/godot/state-machines-godot-4/) | `godot --headless --path . --import` then `--script res://fsm_test.gd` |
+| `limboai-examples/wander/` | A first behavior tree with LimboAI | `godot --headless --fixed-fps 60 --path . --script res://wander/trace.gd` |
+| `limboai-examples/guard/` | State machine or behavior tree, compared | `godot --headless --path . --script res://guard/compare.gd` |
+| `limboai-examples/battle/` | Turn-based enemy AI with LimboAI | `godot --headless --path . --script res://battle/simulate.gd` |
+
+The LimboAI examples need the LimboAI extension in `limboai-examples/addons/limboai`
+([releases](https://github.com/limbonaut/limboai/releases)) and one run of
+`godot --headless --path . --import`. Tested with Godot 4.7.2 and LimboAI 1.8.1, and
+with Godot 4.8 and LimboAI 1.9.0.
 
 ## Reference results
 
@@ -126,7 +134,8 @@ on the third and fourth runs. Two confirmations were not enough.
 
 > **A note on method.** Frame-time percentiles are deliberately not published:
 > `time.Now()` on Windows has roughly millisecond granularity, which is coarser
-> than a single frame's work in this test. Wall time across 3,600 frames and the
-> GC pause histogram from `runtime/metrics` are both robust to that, so those
-> are what the articles report. `MemStats.GCCPUFraction` is also excluded — it
+> than a single frame's work in this test. Wall time across 3,600 frames is
+> robust to that. The GC pause histogram from `runtime/metrics` uses the same clock:
+> pauses shorter than one step land in its lowest bucket, so read that bucket as
+> "too short to measure", not as a duration. `MemStats.GCCPUFraction` is also excluded — it
 > is cumulative since process start and cannot be read per-scenario.
