@@ -1,5 +1,9 @@
 # Code from the articles
 
+> **This repository moved.** The code now lives in
+> [gamedev-blog-code](https://github.com/LuigiVanacore/gamedev-blog-code), with one folder for each
+> article. This copy is archived and will not change.
+
 Runnable code behind the benchmarks and examples on the blog. Every number
 published in an article was produced by the code in here.
 
