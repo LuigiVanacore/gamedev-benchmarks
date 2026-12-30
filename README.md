@@ -12,6 +12,8 @@ published in an article was produced by the code in here.
 | `java-gc-probe/` | [GC Tuning for a 60 FPS Java Game Loop](https://luigivanacore.com/java/gc-tuning-60fps-java-game-loop/) | `java -XX:+UseZGC -Xmx512m GcProbe.java 1024` |
 | `godot-benchmarks/` | [Does Static Typing Make GDScript Faster?](https://luigivanacore.com/godot/does-static-typing-make-gdscript-faster/) | `godot --headless --path . --script res://bench.gd` |
 | `godot-benchmarks/fsm/` | [State Machines in Godot 4](https://luigivanacore.com/godot/state-machines-godot-4/) | `godot --headless --path . --import` then `--script res://fsm_test.gd` |
+| `godot-autoloads/` | [Godot 4 Autoloads: What Deserves to Be Global?](https://luigivanacore.com/godot/autoloads-event-bus-godot-4/) | `godot --headless --path . --import` then `godot --headless --path .` |
+| `godot-custom-resources/` | [Custom Resources in Godot 4](https://luigivanacore.com/godot/custom-resources-godot-4/) | the same two commands, then `--script res://measure.gd` |
 | `limboai-examples/wander/` | A first behavior tree with LimboAI | `godot --headless --fixed-fps 60 --path . --script res://wander/trace.gd` |
 | `limboai-examples/guard/` | State machine or behavior tree, compared | `godot --headless --path . --script res://guard/compare.gd` |
 | `limboai-examples/battle/` | Turn-based enemy AI with LimboAI | `godot --headless --path . --script res://battle/simulate.gd` |
